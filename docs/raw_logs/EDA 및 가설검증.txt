@@ -1,0 +1,25 @@
+#1.월이 지날수록 제구력 감소
+df["is_early_season"] = (
+    df["game_month"] <= 5
+).astype("int8")
+
+df["is_late_season"] = (
+    df["game_month"] >= 8
+).astype("int8")
+
+df["is_october"] = (
+    df["game_month"] == 10
+).astype("int8")
+def add_month_features(df):
+    df = df.copy()
+
+    df["is_early_season"] = (
+        df["game_month"] <= 5
+    ).astype("int8")
+
+    df["is_late_season"] = (
+        df["game_month"] >= 8
+    ).astype("int8")
+
+    return df
+이닝-> 어느정도? 관계 있음

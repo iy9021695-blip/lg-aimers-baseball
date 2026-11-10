@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+
+# 대회 데이터 (DACON 규정상 재배포 금지)
+/data/
+/open/
+*.parquet
+
+# 모델 / 산출물
+*.cbm
+*.pkl
+*.npy
+*.npz
+*.zip
+catboost_info/
+/outputs/
+
+# 로컬 설정
+.claude/

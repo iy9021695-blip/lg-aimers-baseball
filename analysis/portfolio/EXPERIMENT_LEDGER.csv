@@ -1,0 +1,48 @@
+id,phase,line,experiment,family,evidence_tier,selection_result,confirmation_or_official,status,lesson,source
+O001,competition,main,baseline,baseline,official,,549.5119,baseline,starting point,analysis/leaderboard_history.csv
+O002,competition,main,CatBoost fixed,base model,official,,826.2313,adopted,strong categorical boosting baseline,analysis/leaderboard_history.csv
+O003,competition,main,in-season as-of features,features,official,,977.0002,adopted,current-season history was the largest new information block,analysis/leaderboard_history.csv
+O004,competition,main,expected control features,features,official,,1033.1296,adopted,context and pitch-mix expectation added signal,analysis/leaderboard_history.csv
+O005,competition,main,HGB per-type,ensemble,official,,1047.4449,adopted,weak standalone models can add diverse residuals,analysis/leaderboard_history.csv
+O006,competition,main,R-only Platt calibration,calibration,official,+80.71 local candidate,+33.7437,adopted,small segment calibration beat large structural changes,analysis/leaderboard_history.csv
+O007,competition,main,reverse-rate isotonic,calibration,official,positive 2022/2023/2024,+0.8978,adopted,two monotone features generalized,analysis/leaderboard_history.csv
+O008,competition,main,centered residual LUT,residual,official,,+17.8013 across v37-v38,adopted,centered low-dimensional correction was stable,analysis/leaderboard_history.csv
+O009,competition,main,Nova/meta/HGB63 stack,ensemble,official,,1127.2368,adopted,diverse models and meta residuals accumulated,analysis/leaderboard_history.csv
+O010,competition,main,post-correction layer,residual,official,+11.82 2023 and +7.61 2024,+6.7489,adopted,unmodeled residual block transferred best late,SESSION_SUMMARY.md
+O011,competition,main,F=p40 replacement,segment,official,+5.03 2023 and +7.38 2024,+1.2138,adopted,avoid risky corrections on unstable F segment,SESSION_SUMMARY.md
+O012,competition,main,6-axis backfit,calibration,official,+6.17 2023 and +6.38 2024,+0.72,adopted,small scaled residual correction,SESSION_SUMMARY.md
+O013,competition,main,ETA R at -0.30,blend,official,+6.31 2023 and +7.14 2024,+0.76,adopted,official sign conflicted with later OOF,SESSION_SUMMARY.md
+O014,competition,main,TabM R blend weight 0.05,ensemble,official,low-weight multi-seed,+3.6564,adopted,heterogeneous model survived only at small weight,analysis/leaderboard_history.csv
+L001,competition,team,NextGen and OwnModel parallel line,architecture,official,17 submissions,best 1094.80,team exploration,separate team line not personal failure,analysis/leaderboard_history.csv
+V001,competition,main,CatBoost plus NN seed bagging,ensemble,frozen local,,+8.46 2024,promising not official,paired seed averaging reduced variance,01_MASTER_PROJECT_SUMMARY.md
+V002,competition,main,F1 failure auxiliary,auxiliary target,frozen local,,+7.55 2024,promising not official,failure type residual carried incremental signal,01_MASTER_PROJECT_SUMMARY.md
+V003,post-competition,main,batter context R4 auxiliary,auxiliary target,frozen local,+149.8552 2023,+6.5652 2024 CI -35.78 to 48.91,promising uncertain,ranking gain offset level error,analysis/v55_wp40/batter_r4_auxiliary_results.json
+V004,post-competition,main,season as-of conservative success correction,online adaptation,frozen local,+5.9177 2022 and +18.5673 2023,+0.2055 2024 CI -2.81 to 3.22,neutral,more observations reduced variance but not drift bias,analysis/v55_wp40/year_generalization_diagnostic/season_asof_eta_results.json
+V005,post-competition,main,global ETA +0.50,blend,frozen local,+13.0183 2023 R,+14.6687 2024 R CI 2.91 to 26.42,unresolved conflict,official eta direction disagreed,analysis/v55_wp40/year_generalization_diagnostic/global_eta_sweep.json
+V006,post-competition,main,pitcher novelty three-state ETA router,router,frozen local,+8.9688 all and +10.0171 R in 2023 CV,+9.1618 all and +10.3884 R in 2024 CI 3.99 to 16.79,confirmed local,novelty states carried different optimal blend weights,analysis/new_pitcher_exact_audit/selected_state_router.json
+V007,post-competition,main,F pitcher two-state ETA router,router,frozen local,+3.1690 F in 2023 CV,+2.9075 F in 2024 CI 0.46 to 5.35,confirmed local,segment-specific novelty routing generalized,analysis/new_pitcher_exact_audit/pitcher_f_eta_router_results.json
+V008,post-competition,main,R3 plus F2 ETA router,router,frozen local,selected separately on 2023,+9.5039 all in 2024,confirmed local,independent segment routers combined without test-row sharing,analysis/new_pitcher_exact_audit/pitcher_f_eta_router_results.json
+F001,competition,main,static TrackMan pitcher means,features,frozen local,,-12,rejected,pitcher identity already encoded,06_FAILURE_REGISTRY.md
+F002,competition,main,pitch-type pitcher control,features,frozen local,,-15.7 and -5.3,rejected,repackaged existing information,06_FAILURE_REGISTRY.md
+F003,competition,main,PCA pitcher clusters,features,frozen local,,-21.2,rejected,compression did not add new information,06_FAILURE_REGISTRY.md
+F004,competition,main,pitcher embeddings,features,frozen local,,-14.1,rejected,identity representation was redundant,06_FAILURE_REGISTRY.md
+F005,competition,main,prev1 prev3 prev5 transforms,features,frozen local,,no improvement,rejected,recency summaries were noisy and redundant,06_FAILURE_REGISTRY.md
+F006,competition,main,situation difficulty,direct feature,frozen local,corr -0.0149,-18.5,rejected,interpretable does not imply incremental,06_FAILURE_REGISTRY.md
+F007,competition,main,pitcher batter interaction,interactions,frozen local,,-10.1,rejected,multiple-comparison noise,06_FAILURE_REGISTRY.md
+F008,competition,main,remove game_type,ablation,frozen local,,-42.2 overall and -148.6 F,rejected,seemingly awkward columns can carry essential regime information,06_FAILURE_REGISTRY.md
+F009,competition,main,R F separate training,segmentation,frozen local,,-170,rejected,hard split lost pooled strength,06_FAILURE_REGISTRY.md
+F010,competition,main,season by game_type interaction,interactions,frozen local,,-422.3 2021 and -93.1 2024,rejected,rare and shifting categorical cells caused collapse,06_FAILURE_REGISTRY.md
+F011,competition,main,Platt oracle candidate,calibration,frozen local,+80.71,-215.64,rejected,single-year calibration overfit,01_MASTER_PROJECT_SUMMARY.md
+F012,competition,main,prior shift,calibration,frozen local,+73.71,-350.22,rejected,absolute level did not extrapolate,01_MASTER_PROJECT_SUMMARY.md
+F013,competition,main,XGB member,ensemble,frozen local,+55.93,-697.92,rejected,large selection gain hid year instability,01_MASTER_PROJECT_SUMMARY.md
+F014,competition,main,TabM selection weight,ensemble,frozen local,+64.36,-67.72,rejected then redesigned,reduce weight and demand multi-year evidence,01_MASTER_PROJECT_SUMMARY.md
+F015,competition,main,prediction cap plus-minus 0.005,calibration,frozen local,+42 and +16,-79.75,rejected,hard caps were year-specific,01_MASTER_PROJECT_SUMMARY.md
+F016,post-competition,main,recent-context failure R4,auxiliary target,frozen local,+10.8622 2023,-31.2434 2024,rejected,recency class definition did not transfer,analysis/v55_wp40/recent4_auxiliary_results.json
+F017,post-competition,main,season failure profile learned,online adaptation,frozen local,+63.3466 2023,-43.2530 2024 CI -66.29 to -20.22,rejected,learned absolute rates amplified drift,analysis/v55_wp40/year_generalization_diagnostic/season_failure_profile_eta_results.json
+F018,post-competition,main,conservative season failure profile,online adaptation,frozen local,+10.4422 2022 and +18.9407 2023,-2.2608 2024 CI -7.46 to 2.94,rejected,weight caps reduced but did not remove bias,analysis/v55_wp40/year_generalization_diagnostic/season_failure_profile_eta_results.json
+F019,post-competition,main,dual level anchor,online adaptation,frozen local,+11.4452 2022 and +64.9808 2023,-12.9609 2024 CI -25.69 to -0.23,rejected,raw level anchors failed under intercept drift,analysis/v55_wp40/year_generalization_diagnostic/dual_anchor_eta_results.json
+F020,post-competition,main,joint ETA full6 TabM sweep,blend,frozen local,+36.7588 2023 R,-25.6719 2024 R CI -43.83 to -7.52,rejected,high-dimensional weight tuning overfit selection year,analysis/v55_wp40/year_generalization_diagnostic/joint_weight_sweep.json
+F021,post-competition,main,physical success 6-class,auxiliary target,frozen local,,-366.7462 2024,rejected,current physical subtype was not inferable from pre-pitch features,analysis/v55_wp40/physical_success_split_results.json
+F022,post-competition,main,weighted history R4,auxiliary target,frozen local,positive selection,-45.44 2024,rejected,season-dominant anchor did not generalize,analysis/v55_wp40/year_generalization_diagnostic/weighted_history_r4_results.json
+F023,competition,main,submission packaging failures,operations,official,,15 of 119 failed,rejected cost,CI and clean-environment smoke tests were missing,analysis/leaderboard_history.csv
+U001,competition,main,eta +0.50 submission package,blend,unsubmitted,OOF positive,not submitted,unresolved,project rule forbade fold tuning after official contradiction,SESSION_SUMMARY.md

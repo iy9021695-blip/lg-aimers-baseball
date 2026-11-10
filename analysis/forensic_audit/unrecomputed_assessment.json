@@ -1,0 +1,12 @@
+{
+  "array_artifacts_total": 998,
+  "recomputed": 350,
+  "unrecomputed": 649,
+  "verdict_counts": {
+    "not npz (.npy)": 286,
+    "not applicable (no label, no prediction)": 248,
+    "prediction only, no label - not scoreable alone": 115
+  },
+  "genuinely_scoreable_but_unchecked": 0,
+  "effective_coverage": "350/350 = 100.0%"
+}

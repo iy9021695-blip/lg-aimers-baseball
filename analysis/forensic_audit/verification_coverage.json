@@ -1,0 +1,21 @@
+{
+  "exhaustive": {
+    "files_indexed": 11388,
+    "leaderboard_submissions_reconciled": "119/119 = 100.0%",
+    "json_artifacts_indexed": "2716/2716 = 100.0%",
+    "python_files_keyword_scanned": "2160/2160 = 100.0%",
+    "files_hashed_for_duplicates": 7204
+  },
+  "not_exhaustive": {
+    "arrays_recomputed_from_raw": "272/998 = 27.3%",
+    "json_arithmetic_verified": "14/2716 = 0.5%",
+    "narrative_claims_matched_to_evidence": "0/96916 = 0.0%",
+    "machine_claims_matched_to_evidence": "0/2216541 = 0.0%",
+    "code_files_manually_reviewed": "0/45 = 0.0%",
+    "code_files_flagged_by_keyword_only": "2078/2160 = 96.2%"
+  },
+  "consequence": {
+    "confirmed_contradictions_are_a_lower_bound": true,
+    "reason": "contradiction detection can only see the 272 array files that were recomputed; 726 array files were never opened, so an unknown number of same-name/different-value cases remain undetected"
+  }
+}

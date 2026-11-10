@@ -1,0 +1,23 @@
+{
+  "gap_files_targeted": 53,
+  "gap_files_yielding_metrics": 51,
+  "new_metric_rows": 78,
+  "issues": [],
+  "issue_count": 0,
+  "base_metric_rows": 1319,
+  "full_metric_rows": 1397,
+  "base_files": 272,
+  "full_files": 323,
+  "new_prediction_names": [
+    "all3",
+    "baseline",
+    "binary",
+    "candidate",
+    "dcnv2",
+    "f1",
+    "prediction",
+    "r4",
+    "specialist",
+    "v42"
+  ]
+}

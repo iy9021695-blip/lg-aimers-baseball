@@ -1,0 +1,104 @@
+1. EDA를 진행한다.
+control_success가 타겟 데이터
+`row_id`: 한마디로 행의 고유식별 번호 : 날짜별로 정렬 되어 있음
+`season`: 그 경기 연도
+`game_month`: 경기의 월
+`game_dayofweek`: 경기 요일인데 월요일은 0 일요일은 6
+inning : 던지기 직전 이닝 
+`top_bottom` : 초/말 구분 top bottom은 top은 초 bottom은 말
+원정과 홈 경기에서 제구 성공률 차이가 날것이다.
+9회말과 같이 압박감이 있는 상황에서는 제구 성공률이 낮아질 수도있다.
+`game_type` : 경기의 유형 F는 future’s league이고 R은 Regular league
+`balls_before`: 투구 직전 볼 카운트
+`strikes_before`: 투구 직전의 스트라이크 카운트
+`outs_before`: 투구 직전의 아웃 카운트
+
+`score_diff_home` 투구 직전 홈 팀 기준 점수 차
+`score_diff_pitcher_team`: 투구 직전 투수 소속 팀 기준 점수 차
+`run_total_before`: 투구 직전 양 팀 합산 점수입니다. 
+-‘run_top_before` : 투구 직전 초 공격 팀의 점수 
+-`run_bot_before`: 투구 직전 말 공격 팀의 점수 
+상황에서 오는 압박감
+그렇다면 경기 단위로 나온 투수들 및 투수 순서를 예측 가능하지 않을까?
+점수차가 압도적이고 이닝이 거의 끝일 무렵의 선수들의 집중력 저하?
+`runner_on_1b` : 투구 직전 1루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미
+`runner_on_2b` : 투구 직전 2루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미 
+`runner_on_3b` : 투구 직전 3루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미
+상황과의 상호작용을 보아야함
+`num_runners_on` 투구 직전 출루 주자 수입니다. 
+`base_state` : 투구 직전 주자 상황입니다. `___`=주자 없음, `1__`=1루, `_2_`=2루, `__3`=3루, `12_`=1/2루, `1_3`=1/3루, `_23`=2/3루, `123`=만루입니다.
+ 
+ `home_win_expectancy`  투구 직전 경기 상황에서 홈 팀의 기대 승률입니다. 0~100 범위의 값입니다. |
+ `away_win_expectancy` 투구 직전 경기 상황에서 원정 팀의 기대 승률입니다. 0~100 범위의 값입니다. |
+전체적인 팀 순위 복원이 가능한가?
+`li` : 투구 직전 상황 중요도 지표입니다. 값이 클수록 경기 흐름에 미치는 영향이 큰 상황을 의미합니다. 
+`runner_on_1b` 투구 직전 1루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미합니다. |
+ `runner_on_2b` 투구 직전 2루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미합니다. |
+ `runner_on_3b` 투구 직전 3루 주자 여부입니다. `1`은 있음, `0`은 없음을 의미합니다. |
+ `num_runners_on` 투구 직전 출루 주자 수입니다. |
+`base_state` 투구 직전 주자 상황입니다. `___`=주자 없음, `1__`=1루, `_2_`=2루, `__3`=3루, `12_`=1/2루, `1_3`=1/3루, `_23`=2/3루, `123`=만루입니다. 
+| `home_win_expectancy` | 투구 직전 경기 상황에서 홈 팀의 기대 승률입니다. 0~100 범위의 값입니다. |
+| `away_win_expectancy` | 투구 직전 경기 상황에서 원정 팀의 기대 승률입니다. 0~100 범위의 값입니다. 
+ `li` 투구 직전 상황 중요도 지표입니다. 값이 클수록 경기 흐름에 미치는 영향이 큰 상황을 의미합니다. 
+구간화 가능성 o
+`pitcher_id`  투수 ID 
+`batter_id`: 타자 ID 
+`pitcher_hand` | 투수의 좌우 유형 코드입니다. |
+`batter_hand` 타자의 좌우 유형 코드입니다. |
+보통 투수와 타자가 같은 손이면 유리함 : 매치 업 
+|`pitcher_team_id` | 투수 소속 팀 ID입니다. |
+ `batter_team_id` | 타자 소속 팀 ID입니다. |
+ 팀 투수별로 묶을 수 있을 듯? 그러면 팀별 전략을 알 수 있지 않을까? 투구 전략
+타자의 전략을 알기에는 제한적일듯? 그 대신 팀 대 팀의 상성?도 유의미 할듯?
+| `asof_pitcher_reverse_rate` | 해당 투구 직전까지 해당 투수의 의도 반대성 투구 비율입니다. |
+| `asof_pitcher_middle_rate` | 해당 투구 직전까지 해당 투수의 가운데 또는 위험 코스 비율입니다. |
+| `asof_pitcher_ball_rate` | 해당 투구 직전까지 해당 투수의 볼성 결과 비율입니다. 
+| `asof_pitcher_strike_rate` | 해당 투구 직전까지 해당 투수의 스트라이크성 결과 비율입니다. 
+특정 투수가 자주 실패하는 제구 실패 유형들을 분류할 수도 있을 것이고
+같은 실패라고 하더라도 의도와 반대로 던지는 경우이거나 가운데로 또는 위험 코스로 던지는 경우
+스트라이크성과 가운데 또는 위험 코스는 비슷한 의미인가?
+`asof_pitcher_n`  해당 투구 직전까지 해당 투수의 누적 투구 수입니다.
+| `asof_pitcher_success_rate` | 해당 투구 직전까지 해당 투수의 제구 성공률입니다. 
+투수의 시즌 별 혹은 경기별 투구 수를 알 수 있으나? 이전 경기에서 투구를 몇번했는가?-> 즉 바로 직전 경기에서 몇 번을 던졌는지를 행안에서 역산 가능한지 혹은 경기 내에서 투구를 몇번 했는지를 역산 가능한지를 생각
+현재까지의 투구 수는 계산 가능함
+ `asof_pitcher_prev1_game_success_rate` | 해당 투수의 직전 1경기 제구 성공률입니다. |
+| `asof_pitcher_prev3_game_success_rate` | 해당 투수의 직전 3경기 제구 성공률입니다. |
+`asof_pitcher_prev5_game_success_rate` | 해당 투수의 직전 5경기 제구 성공률입니다. |
+직전 시즌 혹은 전시즌의 투구 수 평균에 곱하면 직전 제구 성공횟수 및 3경기 5경기 제구 성공 횟수를 알 수 있지 않을까?
+1. 경기 단위를 복원할 수 있다면 → 꽤 정확하게 만들 수 있음.
+누적 reverse_rate × n의 차분으로 prev1_reverse_rate, 최근 3경기 합산 reverse rate, 최근 5경기 합산 reverse rate까지 만들 수 있어.
+2. 경기 단위를 복원할 수 없다면 → 간접 추정.
+예를 들어 prev1_success_rate, prev1_middle_rate, 그리고 프로젝트의 실패 유형 정의를 이용해서 남는 부분을 reverse/완전 이탈 계열로 추정할 수는 있어
+ 즉 반대성 투구 관련된 1/3/5 경기 데이터는 존재하지 않기 때문에 이를 만들어내는 것이 가능한가?
+| `asof_batter_n` | 해당 투구 직전까지 해당 타자가 상대한 누적 투구 수입니다. |
+| `asof_batter_success_rate` | 해당 투구 직전까지 해당 타자가 상대한 투구의 제구 성공률입니다. |
+| `asof_batter_middle_rate` | 해당 투구 직전까지 해당 타자가 상대한 투구의 가운데 또는 위험 코스 비율입니다. |
+ 타자별 프로필을 만들 수 있나? batter_pressure
+= 1 - asof_batter_success_rate
+→ 이 타자를 상대할 때 투수들이 제구에 어려움을 겪는 정도
+그리고
+batter_middle_tendency
+= asof_batter_middle_rate
+→ 이 타자를 상대하면 가운데/위험 코스로 들어가는 경향
+여기에 batter_hand까지 있으니 
+좌타 + 투수 제구성공률 낮음 + middle_rate 높음
+같은 타자 상대 특성 프로필은 만들 수 있어.
+특히 나는 여기서 투수와 타자의 상대적인 차이가 꽤 흥미로운 피처라고 봐.
+예를 들어:
+pitcher_batter_success_gap = (
+    asof_pitcher_success_rate
+   - asof_batter_success_rate
+)
+어떤 투수가 평소에는 제구 성공률이 75%인데
+pitcher success = 0.75
+batter success  = 0.60
+이라면 이 타자는 일반적으로 투수들이 제구하기 까다로운 상대일 수 있어.
+| `asof_pitcher_pitchmix_n` | 해당 투구 직전까지 해당 투수의 구종 사용 이력 표본 수입니다. |
+| `asof_pitcher_fastball_rate` | 해당 투구 직전까지 해당 투수의 fastball 계열 사용 비율입니다. |
+| `asof_pitcher_breaking_rate` | 해당 투구 직전까지 해당 투수의 breaking 계열 사용 비율입니다. |
+| `asof_pitcher_offspeed_rate` | 해당 투구 직전까지 해당 투수의 offspeed 계열 사용 비율입니다. |
+Pitch_mix_n이 무엇인지를 생각해봐야함 데이터 내에서 몇 번 던졌냐 인듯?
+그래서 asof_pitcher_n이랑 거의 비슷하게 움직일 수도 있는데, 둘이 완전히 같은지는 실제 데이터에서 비교해봐야 해. 구종 정보가 빠진 투구가 있다면 pitchmix_n < asof_pitcher_n일 수 있으니까.
+EDA에서 asof_pitcher_n - asof_pitcher_pitchmix_n 분포 한 번 보면 이 둘 차이가 바로 드러날 거야.
+투수의 피칭 스타일x타자 스타일
+batter_success_rate * pitcher_fastball_rate batter_success_rate * pitcher_breaking_rate batter_success_rate * pitcher_offspeed_rate batter_middle_rate * pitcher_fastball_rate batter_middle_rate * pitcher_breaking_rate batter_middle_rate * pitcher_offspeed_rate
